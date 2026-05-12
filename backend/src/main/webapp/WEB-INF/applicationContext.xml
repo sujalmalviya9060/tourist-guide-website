@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xmlns:aop="http://www.springframework.org/schema/aop"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           https://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/tx
+           https://www.springframework.org/schema/tx/spring-tx.xsd
+           http://www.springframework.org/schema/aop
+           https://www.springframework.org/schema/aop/spring-aop.xsd">
+
+    <!-- ===================================== -->
+    <!-- Component Scanning -->
+    <!-- ===================================== -->
+    <context:component-scan base-package="com.touristguide" />
+
+    <!-- ===================================== -->
+    <!-- Transaction Management -->
+    <!-- ===================================== -->
+    <tx:annotation-driven transaction-manager="hibernateTransactionManager" />
+
+    <!-- ===================================== -->
+    <!-- Data Source -->
+    <!-- ===================================== -->
+    <bean id="dataSource"
+          class="org.apache.commons.dbcp2.BasicDataSource">
+
+        <property name="driverClassName"
+                  value="com.mysql.cj.jdbc.Driver" />
+
+        <property name="url"
+                  value="jdbc:mysql://localhost:3306/tourist_guide?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true" />
+
+        <property name="username"
+                  value="root" />
+
+        <property name="password"
+                  value="Sujal@9060" />
+
+        <!-- Optional Pool Settings -->
+        <property name="initialSize" value="5" />
+        <property name="maxTotal" value="20" />
+        <property name="maxIdle" value="10" />
+        <property name="minIdle" value="5" />
+
+    </bean>
+
+    <!-- ===================================== -->
+    <!-- Hibernate Session Factory -->
+    <!-- ===================================== -->
+    <bean id="sessionFactory"
+          class="org.springframework.orm.hibernate5.LocalSessionFactoryBean">
+
+        <property name="dataSource" ref="dataSource" />
+
+        <property name="packagesToScan"
+                  value="com.touristguide.model" />
+
+        <property name="hibernateProperties">
+            <props>
+
+                <prop key="hibernate.dialect">
+                    org.hibernate.dialect.MySQL8Dialect
+                </prop>
+
+                <prop key="hibernate.show_sql">
+                    true
+                </prop>
+
+                <prop key="hibernate.format_sql">
+                    true
+                </prop>
+
+                <prop key="hibernate.hbm2ddl.auto">
+                    update
+                </prop>
+
+                <prop key="hibernate.jdbc.batch_size">
+                    20
+                </prop>
+
+                <prop key="hibernate.order_inserts">
+                    true
+                </prop>
+
+                <prop key="hibernate.order_updates">
+                    true
+                </prop>
+
+                <prop key="hibernate.current_session_context_class">
+                    org.springframework.orm.hibernate5.SpringSessionContext
+                </prop>
+
+            </props>
+        </property>
+
+    </bean>
+
+    <!-- ===================================== -->
+    <!-- Hibernate Transaction Manager -->
+    <!-- ===================================== -->
+    <bean id="hibernateTransactionManager"
+          class="org.springframework.orm.hibernate5.HibernateTransactionManager">
+
+        <property name="sessionFactory" ref="sessionFactory" />
+
+    </bean>
+
+</beans>
